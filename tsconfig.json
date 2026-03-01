@@ -4,7 +4,10 @@
   "files": [],
   "references": [
     {
-      "path": "./apps/nihongo-gato"
+      "path": "./apps/suimasen-e2e"
+    },
+    {
+      "path": "./apps/suimasen"
     }
   ]
 }

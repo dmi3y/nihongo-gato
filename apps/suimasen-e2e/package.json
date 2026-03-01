@@ -1,0 +1,10 @@
+{
+  "name": "@nihongo-gato/suimasen-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@nihongo-gato/suimasen"
+    ]
+  }
+}
