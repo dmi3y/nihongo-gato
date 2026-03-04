@@ -1,0 +1,10 @@
+{
+  "name": "suimasen",
+  "targets": {
+    "dev": {
+      "options": {
+        "port": 4000
+      }
+    }
+  }
+}
