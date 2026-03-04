@@ -1,0 +1,17 @@
+{
+  "name": "i18n",
+  "targets": {
+    "i18n:extract": {
+      "command": "lingui extract",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "i18n:compile": {
+      "command": "lingui compile",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

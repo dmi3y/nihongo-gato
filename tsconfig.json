@@ -8,6 +8,9 @@
     },
     {
       "path": "./apps/suimasen"
+    },
+    {
+      "path": "./libs/i18n"
     }
   ]
 }

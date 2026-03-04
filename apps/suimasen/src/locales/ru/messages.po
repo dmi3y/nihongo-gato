@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-03-04 13:20-0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ru\n"
+
+#: apps/suimasen/src/app/[lang]/page.tsx
+msgid "Get started by editing this page."
+msgstr ""
+
+#: apps/suimasen/src/app/[lang]/page.tsx
+msgid "Welcome to すいません"
+msgstr ""

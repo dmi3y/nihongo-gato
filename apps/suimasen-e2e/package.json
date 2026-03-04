@@ -4,7 +4,7 @@
   "private": true,
   "nx": {
     "implicitDependencies": [
-      "@nihongo-gato/suimasen"
+      "suimasen"
     ]
   }
 }

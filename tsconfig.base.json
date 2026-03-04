@@ -16,6 +16,9 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@nihongo-gato/source"]
+    "customConditions": ["@nihongo-gato/source"],
+    "paths": {
+      "@nihongo-gato/i18n": ["libs/i18n/src/index.ts"]
+    }
   }
 }
