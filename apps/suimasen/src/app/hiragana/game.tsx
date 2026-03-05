@@ -13,143 +13,9 @@ import {
   Badge,
   Chip,
 } from '@mantine/core';
-
-type CharGroup = {
-  id: string;
-  label: string;
-  chars: [string, string][];
-};
-
-const CHAR_GROUPS: CharGroup[] = [
-  {
-    id: 'basic',
-    label: '基本 Basic',
-    chars: [
-      ['あ', 'a'],
-      ['い', 'i'],
-      ['う', 'u'],
-      ['え', 'e'],
-      ['お', 'o'],
-      ['か', 'ka'],
-      ['き', 'ki'],
-      ['く', 'ku'],
-      ['け', 'ke'],
-      ['こ', 'ko'],
-      ['さ', 'sa'],
-      ['し', 'shi'],
-      ['す', 'su'],
-      ['せ', 'se'],
-      ['そ', 'so'],
-      ['た', 'ta'],
-      ['ち', 'chi'],
-      ['つ', 'tsu'],
-      ['て', 'te'],
-      ['と', 'to'],
-      ['な', 'na'],
-      ['に', 'ni'],
-      ['ぬ', 'nu'],
-      ['ね', 'ne'],
-      ['の', 'no'],
-      ['は', 'ha'],
-      ['ひ', 'hi'],
-      ['ふ', 'fu'],
-      ['へ', 'he'],
-      ['ほ', 'ho'],
-      ['ま', 'ma'],
-      ['み', 'mi'],
-      ['む', 'mu'],
-      ['め', 'me'],
-      ['も', 'mo'],
-      ['や', 'ya'],
-      ['ゆ', 'yu'],
-      ['よ', 'yo'],
-      ['ら', 'ra'],
-      ['り', 'ri'],
-      ['る', 'ru'],
-      ['れ', 're'],
-      ['ろ', 'ro'],
-      ['わ', 'wa'],
-      ['を', 'wo'],
-      ['ん', 'n'],
-    ],
-  },
-  {
-    id: 'dakuten',
-    label: '濁点 Dakuten',
-    chars: [
-      ['が', 'ga'],
-      ['ぎ', 'gi'],
-      ['ぐ', 'gu'],
-      ['げ', 'ge'],
-      ['ご', 'go'],
-      ['ざ', 'za'],
-      ['じ', 'ji'],
-      ['ず', 'zu'],
-      ['ぜ', 'ze'],
-      ['ぞ', 'zo'],
-      ['だ', 'da'],
-      ['ぢ', 'di'],
-      ['づ', 'du'],
-      ['で', 'de'],
-      ['ど', 'do'],
-      ['ば', 'ba'],
-      ['び', 'bi'],
-      ['ぶ', 'bu'],
-      ['べ', 'be'],
-      ['ぼ', 'bo'],
-    ],
-  },
-  {
-    id: 'handakuten',
-    label: '半濁点 Handakuten',
-    chars: [
-      ['ぱ', 'pa'],
-      ['ぴ', 'pi'],
-      ['ぷ', 'pu'],
-      ['ぺ', 'pe'],
-      ['ぽ', 'po'],
-    ],
-  },
-  {
-    id: 'yoon',
-    label: '拗音 Yōon',
-    chars: [
-      ['きゃ', 'kya'],
-      ['きゅ', 'kyu'],
-      ['きょ', 'kyo'],
-      ['しゃ', 'sha'],
-      ['しゅ', 'shu'],
-      ['しょ', 'sho'],
-      ['ちゃ', 'cha'],
-      ['ちゅ', 'chu'],
-      ['ちょ', 'cho'],
-      ['にゃ', 'nya'],
-      ['にゅ', 'nyu'],
-      ['にょ', 'nyo'],
-      ['ひゃ', 'hya'],
-      ['ひゅ', 'hyu'],
-      ['ひょ', 'hyo'],
-      ['みゃ', 'mya'],
-      ['みゅ', 'myu'],
-      ['みょ', 'myo'],
-      ['りゃ', 'rya'],
-      ['りゅ', 'ryu'],
-      ['りょ', 'ryo'],
-      ['ぎゃ', 'gya'],
-      ['ぎゅ', 'gyu'],
-      ['ぎょ', 'gyo'],
-      ['じゃ', 'ja'],
-      ['じゅ', 'ju'],
-      ['じょ', 'jo'],
-      ['びゃ', 'bya'],
-      ['びゅ', 'byu'],
-      ['びょ', 'byo'],
-      ['ぴゃ', 'pya'],
-      ['ぴゅ', 'pyu'],
-      ['ぴょ', 'pyo'],
-    ],
-  },
-];
+import { useLingui } from '@lingui/react';
+import { Trans } from '@lingui/react/macro';
+import { CHAR_GROUPS } from './data';
 
 const TOTAL_QUESTIONS = 10;
 
@@ -187,6 +53,7 @@ function getPool(groupIds: string[]): [string, string][] {
 type GameState = 'setup' | 'playing' | 'answered' | 'finished';
 
 export default function HiraganaGame() {
+  const { i18n } = useLingui();
   const [activeGroups, setActiveGroups] = useState<string[]>(['basic']);
   const [question, setQuestion] = useState<ReturnType<
     typeof generateQuestion
@@ -293,10 +160,14 @@ export default function HiraganaGame() {
     return (
       <Container size="xs" py="xl">
         <Stack gap="lg">
-          <Title order={3}>ひらがなゲーム</Title>
+          <Title order={3}>
+            <Trans>Hiragana Game</Trans>
+          </Title>
           <Paper withBorder p="lg" radius="md">
             <Stack gap="md">
-              <Text fw={500}>Choose character sets:</Text>
+              <Text fw={500}>
+                <Trans>Choose character sets:</Trans>
+              </Text>
               <Group gap="sm" wrap="wrap">
                 {CHAR_GROUPS.map((group) => (
                   <Chip
@@ -305,17 +176,17 @@ export default function HiraganaGame() {
                     onChange={() => toggleGroup(group.id)}
                     size="md"
                   >
-                    {group.label} ({group.chars.length})
+                    {i18n._(group.label)} ({group.chars.length})
                   </Chip>
                 ))}
               </Group>
               <Text size="sm" c="dimmed">
-                {pool.length} characters selected
+                <Trans>{pool.length} characters selected</Trans>
               </Text>
             </Stack>
           </Paper>
           <Button onClick={handleStart} size="lg" disabled={pool.length < 4}>
-            Start
+            <Trans>Start</Trans>
           </Button>
         </Stack>
       </Container>
@@ -326,25 +197,29 @@ export default function HiraganaGame() {
     return (
       <Container size="xs" py="xl">
         <Stack align="center" gap="lg">
-          <Title order={2}>Game Over!</Title>
+          <Title order={2}>
+            <Trans>Game Over!</Trans>
+          </Title>
           <Paper withBorder p="xl" radius="md" w="100%">
             <Stack align="center" gap="md">
               <Text size="xl" fw={700}>
                 {score} / {TOTAL_QUESTIONS}
               </Text>
               <Text c="dimmed">
-                {score === TOTAL_QUESTIONS
-                  ? 'Perfect! すごい!'
-                  : score >= 7
-                    ? 'Great job! いいね!'
-                    : score >= 5
-                      ? 'Not bad! がんばって!'
-                      : 'Keep practicing! もっとがんばろう!'}
+                {score === TOTAL_QUESTIONS ? (
+                  <Trans>Perfect!</Trans>
+                ) : score >= 7 ? (
+                  <Trans>Great job!</Trans>
+                ) : score >= 5 ? (
+                  <Trans>Not bad!</Trans>
+                ) : (
+                  <Trans>Keep practicing!</Trans>
+                )}
               </Text>
             </Stack>
           </Paper>
           <Button onClick={handleRestart} size="lg">
-            Play Again
+            <Trans>Play Again</Trans>
           </Button>
         </Stack>
       </Container>
@@ -355,7 +230,9 @@ export default function HiraganaGame() {
     <Container size="xs" py="xl">
       <Stack gap="lg">
         <Group justify="space-between">
-          <Title order={3}>ひらがなゲーム</Title>
+          <Title order={3}>
+            <Trans>Hiragana Game</Trans>
+          </Title>
           <Badge size="lg" variant="light">
             {score} / {round - (state === 'playing' ? 1 : 0)}
           </Badge>
@@ -370,7 +247,9 @@ export default function HiraganaGame() {
             </Text>
 
             <Text c="dimmed" size="sm">
-              Question {round} of {TOTAL_QUESTIONS}
+              <Trans>
+                Question {round} of {TOTAL_QUESTIONS}
+              </Trans>
             </Text>
 
             <Group gap="sm" justify="center" wrap="wrap">
@@ -400,7 +279,11 @@ export default function HiraganaGame() {
               disabled={state !== 'answered'}
               fullWidth
             >
-              {round >= TOTAL_QUESTIONS ? 'See Results' : 'Next'}
+              {round >= TOTAL_QUESTIONS ? (
+                <Trans>See Results</Trans>
+              ) : (
+                <Trans>Next</Trans>
+              )}
             </Button>
           </Stack>
         </Paper>

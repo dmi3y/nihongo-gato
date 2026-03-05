@@ -6,11 +6,71 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
-#: apps/suimasen/src/app/[lang]/page.tsx
-msgid "Get started by editing this page."
+#. placeholder {0}: pool.length
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "{0} characters selected"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Choose character sets:"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Game Over!"
 msgstr ""
 
 #: apps/suimasen/src/app/[lang]/page.tsx
-msgid "Welcome to すいません"
+#~ msgid "Get started by editing this page."
+#~ msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Great job!"
 msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Hiragana Game"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Keep practicing!"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Next"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Not bad!"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Perfect!"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Play Again"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Question {round} of {TOTAL_QUESTIONS}"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "See Results"
+msgstr ""
+
+#: apps/suimasen/src/app/hiragana/game.tsx
+msgid "Start"
+msgstr ""
+
+#: apps/suimasen/src/app/[lang]/page.tsx
+#~ msgid "Welcome to すいません"
+#~ msgstr ""
