@@ -7,7 +7,7 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const hasLocale = LOCALES.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
 
   if (hasLocale) return;
@@ -17,5 +17,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api|icons|favicon.ico|manifest.webmanifest|sw.js|swe-worker).*)'],
+  matcher: [
+    '/((?!_next|api|icons|audio|favicon.ico|manifest.webmanifest|sw.js|swe-worker).*)',
+  ],
 };

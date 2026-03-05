@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { useState, useCallback, useMemo, useRef } from 'react';
 import {
   Container,
   Title,
@@ -65,31 +65,17 @@ export default function HiraganaGame() {
 
   const pool = useMemo(() => getPool(activeGroups), [activeGroups]);
 
-  const jaVoice = useRef<SpeechSynthesisVoice | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  useEffect(() => {
-    if (!window.speechSynthesis) return;
-    function pickVoice() {
-      const voices = speechSynthesis.getVoices();
-      jaVoice.current =
-        voices.find((v) => v.lang === 'ja-JP') ??
-        voices.find((v) => v.lang.startsWith('ja')) ??
-        null;
+  const speak = useCallback((kana: string) => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
-    pickVoice();
-    speechSynthesis.addEventListener('voiceschanged', pickVoice);
-    return () =>
-      speechSynthesis.removeEventListener('voiceschanged', pickVoice);
-  }, []);
-
-  const speak = useCallback((text: string) => {
-    if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    speechSynthesis.resume();
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = 'ja-JP';
-    if (jaVoice.current) utt.voice = jaVoice.current;
-    speechSynthesis.speak(utt);
+    const audio = new Audio(`/audio/kana/${encodeURIComponent(kana)}.m4a`);
+    audio.playbackRate = 0.75;
+    audioRef.current = audio;
+    audio.play().catch((e) => console.warn('Audio playback failed:', e));
   }, []);
 
   const toggleGroup = useCallback((id: string) => {
