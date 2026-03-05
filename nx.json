@@ -71,5 +71,25 @@
         "linter": "eslint"
       }
     }
+  },
+  "release": {
+    "projects": ["apps/*", "!apps/*-e2e"],
+    "projectsRelationship": "independent",
+    "versionPlans": true,
+    "version": {
+      "conventionalCommits": true,
+      "currentVersionResolver": "disk"
+    },
+    "changelog": {
+      "workspaceChangelog": false,
+      "projectChangelogs": {
+        "file": "{projectRoot}/CHANGELOG.md",
+        "createRelease": false
+      }
+    },
+    "git": {
+      "commit": false,
+      "tag": false
+    }
   }
 }

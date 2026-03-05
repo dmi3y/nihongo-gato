@@ -52,6 +52,33 @@ You can use `pnpm nx list` to get a list of installed plugins. Then, run `pnpm n
 
 [Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
+## Versioning
+
+This monorepo uses [Nx Release](https://nx.dev/features/manage-releases) with **version plans** (changeset-like workflow) and **conventional commits**.
+
+### Creating a version plan
+
+When making changes, create a version plan file to describe the bump:
+
+```sh
+pnpm nx release plan
+```
+
+This creates a markdown file in `.nx/version-plans/` with the bump type and changelog entry.
+
+### Releasing
+
+```sh
+pnpm nx release --dry-run   # Preview
+pnpm nx release              # Bump versions, generate CHANGELOG.md, commit, and tag
+```
+
+### Checking version plans in CI
+
+```sh
+pnpm nx release plan:check
+```
+
 ## Set up CI!
 
 ### Step 1

@@ -1,0 +1,4 @@
+{
+  "name": "suimasen-e2e",
+  "implicitDependencies": ["suimasen"]
+}

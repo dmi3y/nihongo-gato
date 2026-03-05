@@ -1,0 +1,150 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-or-update-release-pr:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, 'Version Bumps and Change Log Updates')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: tree:0
+
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
+        with:
+          version: 9.8.0
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Switch to release branch
+        run: git switch release || git switch -c release
+
+      - name: Reset release branch to main
+        run: git reset --hard origin/main
+
+      - name: Push release branch
+        run: git push origin release --force
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config push.autoSetupRemote true
+
+      - name: Run Nx Release (version + changelog)
+        id: release
+        run: |
+          pnpm exec nx release version --skip-publish
+          pnpm exec nx release changelog --skip-publish
+
+          # Check if any files changed
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            # Commit changes on release branch
+            git add -A
+            git commit -m "chore(release): Version Bumps and Change Log Updates"
+            git push origin release
+          fi
+
+      - name: Create or update Release PR
+        if: steps.release.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_TITLE="chore(release): Version Bumps and Change Log Updates"
+
+          # Collect versions from all versioned apps
+          VERSIONS=""
+          for pkg in apps/*/package.json; do
+            dir=$(dirname "$pkg")
+            app=$(basename "$dir")
+            # Skip e2e apps
+            if [[ "$app" == *-e2e ]]; then continue; fi
+            ver=$(node -p "require('./${pkg}').version")
+            VERSIONS="${VERSIONS}- **${app}**: v${ver}\n"
+          done
+
+          BODY=$(cat <<HEREDOC_END
+          ## Release
+
+          Merge this PR to finalize the release and create git tags.
+
+          ### Versions
+          $(echo -e "$VERSIONS")
+          HEREDOC_END
+          )
+
+          # Check if a release PR already exists
+          EXISTING_PR=$(gh pr list --head release --json number --jq '.[0].number' 2>/dev/null || echo "")
+
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" \
+              --title "$PR_TITLE" \
+              --body "$BODY"
+          else
+            gh pr create \
+              --title "$PR_TITLE" \
+              --body "$BODY" \
+              --base main \
+              --head release
+          fi
+
+  create-tags:
+    runs-on: ubuntu-latest
+    if: "contains(github.event.head_commit.message, 'Version Bumps and Change Log Updates')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Create tags and clean up
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Create a tag for each versioned app
+          for pkg in apps/*/package.json; do
+            dir=$(dirname "$pkg")
+            app=$(basename "$dir")
+            # Skip e2e apps
+            if [[ "$app" == *-e2e ]]; then continue; fi
+            VERSION=$(node -p "require('./${pkg}').version")
+            TAG="${app}@${VERSION}"
+            # Only create tag if it doesn't already exist
+            if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+              git tag -a "$TAG" -m "$TAG"
+              git push origin "$TAG"
+              echo "Created tag: $TAG"
+            else
+              echo "Tag already exists: $TAG"
+            fi
+          done
+
+          # Clean up release branch
+          git push origin --delete release || true
