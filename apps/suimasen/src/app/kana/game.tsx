@@ -15,7 +15,7 @@ import {
 } from '@mantine/core';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
-import { CHAR_GROUPS } from './data';
+import type { CharGroup } from './data';
 
 const TOTAL_QUESTIONS = 10;
 
@@ -44,17 +44,27 @@ function generateQuestion(pool: [string, string][]): {
   return { char, correct, options };
 }
 
-function getPool(groupIds: string[]): [string, string][] {
-  return CHAR_GROUPS.filter((g) => groupIds.includes(g.id)).flatMap(
-    (g) => g.chars,
-  );
+function getPool(
+  charGroups: CharGroup[],
+  groupIds: string[],
+): [string, string][] {
+  return charGroups
+    .filter((g) => groupIds.includes(g.id))
+    .flatMap((g) => g.chars);
 }
 
 type GameState = 'setup' | 'playing' | 'answered' | 'finished';
 
-export default function HiraganaGame() {
+type KanaGameProps = {
+  title: string;
+  charGroups: CharGroup[];
+};
+
+export default function KanaGame({ title, charGroups }: KanaGameProps) {
   const { i18n } = useLingui();
-  const [activeGroups, setActiveGroups] = useState<string[]>(['basic']);
+  const [activeGroups, setActiveGroups] = useState<string[]>([
+    charGroups[0]?.id,
+  ]);
   const [question, setQuestion] = useState<ReturnType<
     typeof generateQuestion
   > | null>(null);
@@ -63,7 +73,10 @@ export default function HiraganaGame() {
   const [round, setRound] = useState(1);
   const [state, setState] = useState<GameState>('setup');
 
-  const pool = useMemo(() => getPool(activeGroups), [activeGroups]);
+  const pool = useMemo(
+    () => getPool(charGroups, activeGroups),
+    [charGroups, activeGroups],
+  );
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -146,16 +159,14 @@ export default function HiraganaGame() {
     return (
       <Container size="xs" py="xl">
         <Stack gap="lg">
-          <Title order={3}>
-            <Trans>Hiragana Game</Trans>
-          </Title>
+          <Title order={3}>{title}</Title>
           <Paper withBorder p="lg" radius="md">
             <Stack gap="md">
               <Text fw={500}>
                 <Trans>Choose character sets:</Trans>
               </Text>
               <Group gap="sm" wrap="wrap">
-                {CHAR_GROUPS.map((group) => (
+                {charGroups.map((group) => (
                   <Chip
                     key={group.id}
                     checked={activeGroups.includes(group.id)}
@@ -216,9 +227,7 @@ export default function HiraganaGame() {
     <Container size="xs" py="xl">
       <Stack gap="lg">
         <Group justify="space-between">
-          <Title order={3}>
-            <Trans>Hiragana Game</Trans>
-          </Title>
+          <Title order={3}>{title}</Title>
           <Badge size="lg" variant="light">
             {score} / {round - (state === 'playing' ? 1 : 0)}
           </Badge>

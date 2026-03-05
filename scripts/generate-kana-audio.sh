@@ -1,5 +1,5 @@
 #!/bin/bash
-# Generate M4A audio files for all hiragana characters using macOS TTS.
+# Generate M4A audio files for all hiragana & katakana characters using macOS TTS.
 # Usage: ./scripts/generate-kana-audio.sh
 # Requires: macOS with Kyoko voice installed
 
@@ -41,6 +41,36 @@ KANA=(
   じゃ じゅ じょ
   びゃ びゅ びょ
   ぴゃ ぴゅ ぴょ
+  # Katakana Basic
+  ア イ ウ エ オ
+  カ キ ク ケ コ
+  サ シ ス セ ソ
+  タ チ ツ テ ト
+  ナ ニ ヌ ネ ノ
+  ハ ヒ フ ヘ ホ
+  マ ミ ム メ モ
+  ヤ ユ ヨ
+  ラ リ ル レ ロ
+  ワ ヲ ン
+  # Katakana Dakuten
+  ガ ギ グ ゲ ゴ
+  ザ ジ ズ ゼ ゾ
+  ダ ヂ ヅ デ ド
+  バ ビ ブ ベ ボ
+  # Katakana Handakuten
+  パ ピ プ ペ ポ
+  # Katakana Yoon
+  キャ キュ キョ
+  シャ シュ ショ
+  チャ チュ チョ
+  ニャ ニュ ニョ
+  ヒャ ヒュ ヒョ
+  ミャ ミュ ミョ
+  リャ リュ リョ
+  ギャ ギュ ギョ
+  ジャ ジュ ジョ
+  ビャ ビュ ビョ
+  ピャ ピュ ピョ
 )
 
 total=${#KANA[@]}

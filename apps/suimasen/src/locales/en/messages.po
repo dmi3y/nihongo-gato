@@ -14,15 +14,25 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {0}: pool.length
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "{0} characters selected"
 msgstr "{0} characters selected"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/data.ts
+#: apps/suimasen/src/app/kana/data.ts
+msgid "Basic"
+msgstr "Basic"
+
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Choose character sets:"
 msgstr "Choose character sets:"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/data.ts
+#: apps/suimasen/src/app/kana/data.ts
+msgid "Dakuten"
+msgstr "Dakuten"
+
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Game Over!"
 msgstr "Game Over!"
 
@@ -30,47 +40,110 @@ msgstr "Game Over!"
 #~ msgid "Get started by editing this page."
 #~ msgstr "Get started by editing this page."
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Great job!"
 msgstr "Great job!"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/data.ts
+#: apps/suimasen/src/app/kana/data.ts
+msgid "Handakuten"
+msgstr "Handakuten"
+
+#: apps/suimasen/src/app/[lang]/page.tsx
+msgid "Hiragana"
+msgstr "Hiragana"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Hiragana Basic"
+#~ msgstr "Hiragana Basic"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Hiragana Dakuten"
+#~ msgstr "Hiragana Dakuten"
+
+#: apps/suimasen/src/app/[lang]/layout.tsx
 msgid "Hiragana Game"
 msgstr "Hiragana Game"
 
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Hiragana Handakuten"
+#~ msgstr "Hiragana Handakuten"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Hiragana Yōon"
+#~ msgstr "Hiragana Yōon"
+
 #: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/hiragana/game.tsx
+#~ msgid "Kana Game"
+#~ msgstr "Kana Game"
+
+#: apps/suimasen/src/app/[lang]/page.tsx
+msgid "Katakana"
+msgstr "Katakana"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Katakana Basic"
+#~ msgstr "Katakana Basic"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Katakana Dakuten"
+#~ msgstr "Katakana Dakuten"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Katakana Handakuten"
+#~ msgstr "Katakana Handakuten"
+
+#: apps/suimasen/src/app/hiragana/data.ts
+#~ msgid "Katakana Yōon"
+#~ msgstr "Katakana Yōon"
+
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Keep practicing!"
 msgstr "Keep practicing!"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Next"
 msgstr "Next"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Not bad!"
 msgstr "Not bad!"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Perfect!"
 msgstr "Perfect!"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Play Again"
 msgstr "Play Again"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/[lang]/layout.tsx
+#: apps/suimasen/src/app/[lang]/page.tsx
+msgid "Practice hiragana characters"
+msgstr "Practice hiragana characters"
+
+#: apps/suimasen/src/app/[lang]/page.tsx
+msgid "Practice katakana characters"
+msgstr "Practice katakana characters"
+
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Question {round} of {TOTAL_QUESTIONS}"
 msgstr "Question {round} of {TOTAL_QUESTIONS}"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "See Results"
 msgstr "See Results"
 
-#: apps/suimasen/src/app/hiragana/game.tsx
+#: apps/suimasen/src/app/kana/game.tsx
 msgid "Start"
 msgstr "Start"
 
 #: apps/suimasen/src/app/[lang]/page.tsx
 #~ msgid "Welcome to すいません"
 #~ msgstr "Welcome to すいません"
+
+#: apps/suimasen/src/app/kana/data.ts
+#: apps/suimasen/src/app/kana/data.ts
+msgid "Yōon"
+msgstr "Yōon"
