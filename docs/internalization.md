@@ -7,6 +7,22 @@
 - **App-level i18n setup**: Each app creates `src/i18n.ts` calling `createGetI18nInstance` with its own message loader
 - **Root config**: `lingui.config.ts` at workspace root defines catalogs per app
 
+### Adding i18n to a New App
+
+```bash
+pnpm nx g @nihongo-gato/workspace-plugin:app-i18n --name=<app-name>
+```
+
+This scaffolds:
+- `src/i18n.ts` — message loader using `createGetI18nInstance`
+- `src/locales/{en,ja,ru}/messages.po` — empty catalog files
+- `src/middleware.ts` — locale detection and redirect
+- `src/app/[lang]/layout.tsx` — server layout with `LinguiClientProvider`
+- `next.config.js` — adds `@lingui/swc-plugin` to experimental SWC plugins
+- `lingui.config.ts` — registers the app's catalog entry
+
+All steps are idempotent — existing files/entries are skipped.
+
 ### Locales
 
 en (source), ja, ru

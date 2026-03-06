@@ -18,7 +18,8 @@
     "target": "es2022",
     "customConditions": ["@nihongo-gato/source"],
     "paths": {
-      "@nihongo-gato/i18n": ["libs/i18n/src/index.ts"]
+      "@nihongo-gato/i18n": ["libs/i18n/src/index.ts"],
+      "@nihongo-gato/workspace-plugin": ["tools/workspace-plugin/src/index.ts"]
     }
   }
 }

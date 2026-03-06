@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "app-i18n": {
+      "factory": "./src/generators/app-i18n/generator",
+      "schema": "./src/generators/app-i18n/schema.json",
+      "description": "Scaffold lingui i18n setup for an app"
+    }
+  }
+}

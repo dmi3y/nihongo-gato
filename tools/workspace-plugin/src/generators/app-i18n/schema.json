@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "cli": "nx",
+  "id": "app-i18n",
+  "title": "Scaffold lingui i18n for an app",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The app name (must exist under apps/)",
+      "x-prompt": "Which app do you want to add i18n to?"
+    }
+  },
+  "required": ["name"]
+}
