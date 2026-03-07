@@ -105,8 +105,15 @@ export default async function appI18nGenerator(tree: Tree, schema: AppI18nSchema
     writeIfMissing(tree, `${appSrcRoot}/locales/${locale}/messages.po`, EMPTY_PO_TEMPLATE(locale));
   }
 
-  // 3. Create middleware
-  writeIfMissing(tree, `${appSrcRoot}/middleware.ts`, MIDDLEWARE_TEMPLATE);
+  // 3. Create middleware (include PWA exclusions if PWA is already set up)
+  const hasPwa = tree.exists(`${appSrcRoot}/app/sw.ts`);
+  const middlewareTemplate = hasPwa
+    ? MIDDLEWARE_TEMPLATE.replace(
+        'favicon.ico',
+        'favicon.ico|icons|manifest.webmanifest|sw.js|swe-worker'
+      )
+    : MIDDLEWARE_TEMPLATE;
+  writeIfMissing(tree, `${appSrcRoot}/middleware.ts`, middlewareTemplate);
 
   // 4. Create [lang]/layout.tsx
   writeIfMissing(tree, `${appSrcRoot}/app/[lang]/layout.tsx`, LANG_LAYOUT_TEMPLATE);

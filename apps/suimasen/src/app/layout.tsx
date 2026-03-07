@@ -6,18 +6,7 @@ import {
   mantineHtmlProps,
 } from '@mantine/core';
 
-import type { Metadata, Viewport } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Welcome to すいません',
-  description: 'Hiragana be my friend',
-  applicationName: 'すいません',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-    title: 'すいません',
-  },
-};
+import type { Viewport } from 'next';
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
@@ -32,6 +21,9 @@ export default function RootLayout({
     <html {...mantineHtmlProps}>
       <head>
         <ColorSchemeScript />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body>
         <MantineProvider>{children}</MantineProvider>

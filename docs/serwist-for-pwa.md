@@ -45,14 +45,15 @@ apps/suimasen/
 
 ```js
 const withSerwist = withSerwistInit({
-  swSrc: 'src/app/sw.ts',       // service worker source (relative to app root)
-  swDest: 'public/sw.js',       // output path
+  swSrc: 'src/app/sw.ts', // service worker source (relative to app root)
+  swDest: 'public/sw.js', // output path
   additionalPrecacheEntries: [{ url: '/~offline', revision }],
   disable: process.env.NODE_ENV === 'development',
 });
 ```
 
 Key options:
+
 - `swSrc` / `swDest` — source and output paths for the service worker
 - `additionalPrecacheEntries` — pages to precache that aren't auto-discovered (the offline page needs this)
 - `disable` — skips SW bundling entirely; used to disable in dev mode
@@ -78,16 +79,15 @@ Icons referenced in the manifest should be placed in `apps/suimasen/public/icons
 The service worker only runs in production builds. To test:
 
 ```bash
-pnpm nx build suimasen
-pnpm nx start suimasen
+pnpm nx start suimasen -p 4001
 ```
 
-Then open `http://localhost:4000` and use Chrome DevTools:
+Then open `http://localhost:4001` and use Chrome DevTools:
 
-1. **Application > Service Workers** — verify `sw.js` is registered and active
-2. **Application > Manifest** — verify the web app manifest loads correctly
-3. **Network tab > Offline checkbox** — toggle offline to test the fallback page
-4. **Lighthouse > PWA** — run the PWA audit to check installability
+1. **Application > Manifest** — verify the manifest is valid and the app is installable (install icon should appear in the address bar)
+2. **Application > Service Workers** — verify `sw.js` is registered and active
+3. **Application > Storage > Cache Storage** — verify precached assets are listed
+4. **Network tab > Offline checkbox** — toggle offline, then navigate to a new page to test the fallback
 
 To unregister the service worker after testing, use Application > Service Workers > Unregister in DevTools.
 
@@ -102,6 +102,7 @@ pnpm nx g @nihongo-gato/workspace-plugin:app-pwa --name=<app>
 This scaffolds all PWA files and patches `next.config.js`, `tsconfig.json`, and the root layout. All steps are idempotent (safe to re-run).
 
 The generator:
+
 1. Creates `src/app/sw.ts` (service worker source)
 2. Creates `src/app/manifest.ts` (web app manifest)
 3. Creates `~offline/page.tsx` (under `[lang]/` if i18n is detected, otherwise at app root)

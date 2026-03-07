@@ -1,4 +1,5 @@
-import { Tree, formatFiles } from '@nx/devkit';
+import * as path from 'path';
+import { Tree, formatFiles, generateFiles } from '@nx/devkit';
 
 interface AppPwaSchema {
   name: string;
@@ -120,7 +121,16 @@ export default async function appPwaGenerator(
     : `${appSrcRoot}/app/~offline/page.tsx`;
   writeIfMissing(tree, offlinePath, OFFLINE_PAGE_TEMPLATE);
 
-  // 4. Update next.config.js — add withSerwist plugin
+  // 4. Copy default icons to public/icons
+  const iconsDir = `${appRoot}/public/icons`;
+  if (!tree.exists(`${iconsDir}/icon-192x192.png`)) {
+    generateFiles(tree, path.join(__dirname, 'files'), appRoot, {});
+    console.log(`✅ Copied default icons to ${iconsDir}`);
+  } else {
+    console.log(`⏭ ${iconsDir} already has icons, skipping.`);
+  }
+
+  // 5. Update next.config.js — add withSerwist plugin
   const nextConfigPath = `${appRoot}/next.config.js`;
   if (tree.exists(nextConfigPath)) {
     let nextConfig = tree.read(nextConfigPath, 'utf-8')!;
@@ -169,7 +179,7 @@ export default async function appPwaGenerator(
     );
   }
 
-  // 5. Update tsconfig.json — add serwist types and webworker lib
+  // 6. Update tsconfig.json — add serwist types and webworker lib
   const tsconfigPath = `${appRoot}/tsconfig.json`;
   if (tree.exists(tsconfigPath)) {
     let tsconfig = tree.read(tsconfigPath, 'utf-8')!;
@@ -215,46 +225,106 @@ export default async function appPwaGenerator(
     );
   }
 
-  // 6. Update root layout — add PWA metadata
-  const layoutPath = `${appSrcRoot}/app/layout.tsx`;
-  if (tree.exists(layoutPath)) {
-    let layout = tree.read(layoutPath, 'utf-8')!;
-    if (layout.includes('appleWebApp')) {
-      console.log(`⏭ ${layoutPath} already has PWA metadata, skipping.`);
-    } else {
-      // Add Viewport import
-      if (!layout.includes('Viewport')) {
-        if (layout.includes('Metadata')) {
-          layout = layout.replace(
-            /import type { Metadata } from 'next';/,
-            `import type { Metadata, Viewport } from 'next';`
-          );
-        } else {
-          layout = layout.replace(
-            /import/,
-            `import type { Metadata, Viewport } from 'next';\n\nimport`
-          );
-        }
-      }
+  // 7. Update middleware matcher — add PWA exclusions (if i18n middleware exists)
+  const middlewarePath = `${appSrcRoot}/middleware.ts`;
+  if (tree.exists(middlewarePath)) {
+    let middleware = tree.read(middlewarePath, 'utf-8')!;
+    if (middleware.includes('manifest.webmanifest')) {
+      console.log(`⏭ ${middlewarePath} already has PWA exclusions, skipping.`);
+    } else if (middleware.includes('matcher')) {
+      middleware = middleware.replace(
+        /favicon\.ico/,
+        'favicon.ico|icons|manifest.webmanifest|sw.js|swe-worker'
+      );
+      tree.write(middlewarePath, middleware);
+      console.log(`✅ Updated ${middlewarePath} with PWA exclusions`);
+    }
+  }
 
-      // Add viewport export if not present
-      if (!layout.includes('export const viewport')) {
+  // 8. Update root layout — add viewport and favicon links
+  const rootLayoutPath = `${appSrcRoot}/app/layout.tsx`;
+  if (tree.exists(rootLayoutPath)) {
+    let rootLayout = tree.read(rootLayoutPath, 'utf-8')!;
+    let rootModified = false;
+
+    // Add Viewport import and export
+    if (!rootLayout.includes('Viewport')) {
+      rootLayout = rootLayout.replace(
+        /import/,
+        `import type { Viewport } from 'next';\n\nimport`
+      );
+      rootModified = true;
+    }
+    if (!rootLayout.includes('export const viewport')) {
+      rootLayout = rootLayout.replace(
+        /export default function/,
+        `export const viewport: Viewport = {\n  themeColor: '#ffffff',\n};\n\nexport default function`
+      );
+      rootModified = true;
+    }
+
+    // Add favicon links to <head>
+    if (!rootLayout.includes('apple-touch-icon')) {
+      rootLayout = rootLayout.replace(
+        /(<ColorSchemeScript\s*\/>)/,
+        `$1\n        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />\n        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />\n        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />`
+      );
+      rootModified = true;
+    }
+
+    if (rootModified) {
+      tree.write(rootLayoutPath, rootLayout);
+      console.log(`✅ Updated ${rootLayoutPath} with viewport and favicon links`);
+    } else {
+      console.log(`⏭ ${rootLayoutPath} already configured, skipping.`);
+    }
+  }
+
+  // 9. Add PWA metadata to [lang]/layout.tsx (if i18n) or root layout
+  const metadataLayoutPath = hasI18n
+    ? `${appSrcRoot}/app/[lang]/layout.tsx`
+    : rootLayoutPath;
+  if (tree.exists(metadataLayoutPath)) {
+    let layout = tree.read(metadataLayoutPath, 'utf-8')!;
+    if (layout.includes('appleWebApp')) {
+      console.log(`⏭ ${metadataLayoutPath} already has PWA metadata, skipping.`);
+    } else {
+      // Add Metadata import
+      if (!layout.includes('Metadata')) {
         layout = layout.replace(
-          /export default function/,
-          `export const viewport: Viewport = {\n  themeColor: '#ffffff',\n};\n\nexport default function`
+          /import/,
+          `import type { Metadata } from 'next';\n\nimport`
         );
       }
 
-      // Add appleWebApp to existing metadata
-      if (layout.includes('export const metadata')) {
+      // Add metadata export
+      if (!layout.includes('export const metadata')) {
+        const metadataBlock = [
+          `export const metadata: Metadata = {`,
+          `  title: '${schema.name}',`,
+          `  description: '',`,
+          `  applicationName: '${schema.name}',`,
+          `  appleWebApp: {`,
+          `    capable: true,`,
+          `    statusBarStyle: 'default',`,
+          `    title: '${schema.name}',`,
+          `  },`,
+          `};`,
+        ].join('\n');
+        layout = layout.replace(
+          /export default/,
+          `${metadataBlock}\n\nexport default`
+        );
+      } else {
+        // Add appleWebApp to existing metadata
         layout = layout.replace(
           /(description:\s*'[^']*',?)/,
           `$1\n  applicationName: '${schema.name}',\n  appleWebApp: {\n    capable: true,\n    statusBarStyle: 'default',\n    title: '${schema.name}',\n  },`
         );
       }
 
-      tree.write(layoutPath, layout);
-      console.log(`✅ Updated ${layoutPath} with PWA metadata`);
+      tree.write(metadataLayoutPath, layout);
+      console.log(`✅ Updated ${metadataLayoutPath} with PWA metadata`);
     }
   }
 
