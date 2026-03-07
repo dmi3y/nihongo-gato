@@ -1,19 +1,20 @@
-## i18n (Lingui)
+# i18n (Lingui)
 
-### Architecture
+## Architecture
 
 - **Shared lib** (`libs/i18n`): Exports `createGetI18nInstance`, `LinguiClientProvider`, locale constants
 - **Per-app catalogs**: Each app owns its `.po` files in `src/locales/{locale}/messages.po`
 - **App-level i18n setup**: Each app creates `src/i18n.ts` calling `createGetI18nInstance` with its own message loader
 - **Root config**: `lingui.config.ts` at workspace root defines catalogs per app
 
-### Adding i18n to a New App
+## Adding i18n to a New App
 
 ```bash
 pnpm nx g @nihongo-gato/workspace-plugin:app-i18n --name=<app-name>
 ```
 
 This scaffolds:
+
 - `src/i18n.ts` — message loader using `createGetI18nInstance`
 - `src/locales/{en,ja,ru}/messages.po` — empty catalog files
 - `src/middleware.ts` — locale detection and redirect
@@ -23,18 +24,18 @@ This scaffolds:
 
 All steps are idempotent — existing files/entries are skipped.
 
-### Locales
+## Locales
 
 en (source), ja, ru
 
-### Commands
+## Commands
 
 ```bash
 pnpm i18n:extract   # Extract messages from source to .po files
 pnpm i18n:compile   # Compile .po to .ts for runtime
 ```
 
-### Usage in Components
+## Usage in Components
 
 **Server Components** — use macros + `setI18n`:
 

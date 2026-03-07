@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "cli": "nx",
+  "id": "app-pwa",
+  "title": "Scaffold Serwist PWA setup for an app",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The app name (must exist under apps/)",
+      "x-prompt": "Which app do you want to add PWA support to?"
+    }
+  },
+  "required": ["name"]
+}

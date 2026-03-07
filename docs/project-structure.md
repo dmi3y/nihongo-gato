@@ -1,10 +1,10 @@
-## Project Structure
+# Project Structure
 
 - `apps/suimasen/` — Next.js 15.0.x App Router app (port 4000)
 - `apps/suimasen-e2e/` — Playwright E2E tests
 - `libs/i18n/` — Shared i18n utilities (Lingui)
 
-### Commands
+## Commands
 
 ```bash
 pnpm dev                        # Start all apps in dev mode

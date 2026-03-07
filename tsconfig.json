@@ -11,6 +11,9 @@
     },
     {
       "path": "./libs/i18n"
+    },
+    {
+      "path": "./tools/workspace-plugin"
     }
   ]
 }

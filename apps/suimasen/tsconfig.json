@@ -6,10 +6,12 @@
     "emitDeclarationOnly": false,
     "esModuleInterop": true,
     "resolveJsonModule": true,
+    "types": ["@serwist/next/typings"],
     "lib": [
       "dom",
       "dom.iterable",
-      "esnext"
+      "esnext",
+      "webworker"
     ],
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
@@ -52,7 +54,8 @@
     ".next",
     "eslint.config.js",
     "eslint.config.cjs",
-    "eslint.config.mjs"
+    "eslint.config.mjs",
+    "public/sw.js"
   ],
   "references": [
     {

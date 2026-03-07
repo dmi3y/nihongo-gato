@@ -6,9 +6,21 @@ import {
   mantineHtmlProps,
 } from '@mantine/core';
 
-export const metadata = {
+import type { Metadata, Viewport } from 'next';
+
+export const metadata: Metadata = {
   title: 'Welcome to すいません',
   description: 'Hiragana be my friend',
+  applicationName: 'すいません',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'すいません',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({

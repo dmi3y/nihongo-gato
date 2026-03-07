@@ -1,4 +1,4 @@
-## Next.js + SWC Plugin Compatibility
+# Next.js + SWC Plugin Compatibility
 
 Next.js is pinned to **15.0.x** to maintain compatibility with `@lingui/swc-plugin@5.3.0`.
 The SWC plugin is required for Lingui macro transforms (`<Trans>`, `t`, `useLingui`).
