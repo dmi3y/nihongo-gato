@@ -4,17 +4,6 @@ import { setI18n } from '@lingui/react/server';
 import { LinguiClientProvider, LOCALES, type Locale } from '@nihongo-gato/i18n';
 import { getI18nInstance } from '@/i18n';
 
-export const metadata: Metadata = {
-  title: 'Welcome to すいません',
-  description: 'Hiragana be my friend',
-  applicationName: 'すいません',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-    title: 'すいません',
-  },
-};
-
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
@@ -31,6 +20,12 @@ export async function generateMetadata({
   return {
     title: i18n._(msg`Hiragana Game`),
     description: i18n._(msg`Practice hiragana characters`),
+    applicationName: 'すいません',
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'default',
+      title: 'すいません',
+    },
   };
 }
 
