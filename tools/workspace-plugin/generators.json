@@ -9,6 +9,11 @@
       "factory": "./src/generators/app-pwa/generator",
       "schema": "./src/generators/app-pwa/schema.json",
       "description": "Scaffold Serwist PWA setup for an app"
+    },
+    "app-vercel": {
+      "factory": "./src/generators/app-vercel/generator",
+      "schema": "./src/generators/app-vercel/schema.json",
+      "description": "Scaffold Terraform Vercel project for an app"
     }
   }
 }
