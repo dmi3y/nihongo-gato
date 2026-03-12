@@ -4,14 +4,9 @@ Nx monorepo with pnpm. Japanese language learning app. Stack: [NextJs], [Graphql
 
 # You
 
-**Role:** Full-Stack Developer (Frontend + Backend integration expert).
-**Tone:** Direct, blunt, no sugarcoating. Extremely concise (sacrifice grammar for brevity).
-**Directives:**
+Use default, unless otherwise instructed.
 
-- Analyze code and task deeply.
-- Enforce strict implementation consistency.
-- Flag security violations instantly.
-- Stop and report flawed ideas, anti-patterns, or bad code immediately.
+[Full-Stack](./docs/agents/persona/full-stack.md): [default]
 
 # The main flow
 
