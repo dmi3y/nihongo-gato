@@ -7,12 +7,7 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "types": ["@serwist/next/typings"],
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext",
-      "webworker"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext", "webworker"],
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
@@ -23,12 +18,8 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@nihongo-gato/i18n": [
-        "../../libs/i18n/src/index.ts"
-      ]
+      "@/*": ["./src/*"],
+      "@nihongo-gato/i18n": ["../../libs/i18n/src/index.ts"]
     },
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
@@ -37,6 +28,9 @@
     "../../apps/suimasen/.next/types/**/*.ts",
     "../../dist/apps/suimasen/.next/types/**/*.ts",
     "next-env.d.ts",
+    "ui/**/*.json",
+    "ui/**/*.ts",
+    "ui/**/*.tsx",
     "src/**/*.js",
     "src/**/*.jsx",
     "src/**/*.ts",
