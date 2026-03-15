@@ -1,6 +1,6 @@
 # NihongoGato
 
-![Blue fox](./docs/blue-fox.webp)
+![Blue fox](./docs/blue-fox.png)
 
 Read:
 
