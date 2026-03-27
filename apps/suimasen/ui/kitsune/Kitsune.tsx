@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import spritesheetMeta from './assets/animations-spritesheet.json';
 import spritesheetImage from './assets/animations-spritesheet.png';
 
-type SpriteState = 'nod' | 'fail' | 'success';
+type SpriteState = 'default' | 'nod' | 'fail' | 'success';
 
 type SpriteFrame = {
   frame: {
@@ -25,7 +25,11 @@ type SpriteSheetMeta = {
   frames: Record<string, SpriteFrame>;
 };
 
-export type KitsuneSpriteProps = {
+type SpriteImageSource = {
+  src: string;
+};
+
+export type KitsuneProps = {
   state: SpriteState;
   size?: number;
   fps?: number;
@@ -51,7 +55,7 @@ function getStateFrames(
     .map(([, frame]) => frame);
 }
 
-export function KitsuneSprite({
+export function Kitsune({
   state,
   size = 192,
   fps = 12,
@@ -59,8 +63,9 @@ export function KitsuneSprite({
   className,
   ariaLabel = 'Kitsune character animation',
   onComplete,
-}: KitsuneSpriteProps) {
+}: KitsuneProps) {
   const [frameIndex, setFrameIndex] = useState(0);
+  const hasCompletedRef = useRef(false);
 
   const meta = spritesheetMeta as SpriteSheetMeta;
 
@@ -71,11 +76,25 @@ export function KitsuneSprite({
 
   useEffect(() => {
     setFrameIndex(0);
+    hasCompletedRef.current = false;
   }, [state]);
 
   useEffect(() => {
-    if (frames.length <= 1) {
-      if (frames.length === 1 && !loop) {
+    if (frames.length === 0) {
+      return;
+    }
+
+    if (frames.length === 1) {
+      if (!loop && !hasCompletedRef.current) {
+        hasCompletedRef.current = true;
+        onComplete?.();
+      }
+      return;
+    }
+
+    if (!loop && frameIndex >= frames.length - 1) {
+      if (!hasCompletedRef.current) {
+        hasCompletedRef.current = true;
         onComplete?.();
       }
       return;
@@ -83,26 +102,20 @@ export function KitsuneSprite({
 
     const intervalMs = Math.max(1, Math.floor(1000 / Math.max(1, fps)));
 
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setFrameIndex((current) => {
         const next = current + 1;
 
-        if (next >= frames.length) {
-          if (loop) {
-            return 0;
-          }
-
-          window.clearInterval(timer);
-          onComplete?.();
-          return frames.length - 1;
+        if (loop) {
+          return next >= frames.length ? 0 : next;
         }
 
-        return next;
+        return Math.min(next, frames.length - 1);
       });
     }, intervalMs);
 
-    return () => window.clearInterval(timer);
-  }, [fps, frames, loop, onComplete]);
+    return () => window.clearTimeout(timer);
+  }, [fps, frameIndex, frames.length, loop, onComplete]);
 
   const currentFrame = frames[frameIndex] ?? frames[0];
 
@@ -111,6 +124,9 @@ export function KitsuneSprite({
   }
 
   const scale = size / currentFrame.frame.w;
+  const spriteImage = spritesheetImage as string | SpriteImageSource;
+  const spriteImageUrl =
+    typeof spriteImage === 'string' ? spriteImage : spriteImage.src;
 
   return (
     <div
@@ -120,7 +136,7 @@ export function KitsuneSprite({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        backgroundImage: `url(${spritesheetImage.src})`,
+        backgroundImage: `url(${spriteImageUrl})`,
         backgroundRepeat: 'no-repeat',
         backgroundPosition: `${-currentFrame.frame.x * scale}px ${-currentFrame.frame.y * scale}px`,
         backgroundSize: `${meta.meta.size.w * scale}px ${meta.meta.size.h * scale}px`,

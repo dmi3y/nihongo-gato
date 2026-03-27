@@ -14,7 +14,7 @@ import { useLingui } from '@lingui/react';
 import { msg } from '@lingui/core/macro';
 import { HIRAGANA_GOJUON, KATAKANA_GOJUON } from '../kana/data';
 import type { KanaRow } from '../kana/data';
-import { KitsuneSprite } from '../../../ui/kitsune';
+import { Kitsune } from '../../../ui/kitsune';
 
 const VOWELS = ['a', 'i', 'u', 'e', 'o'] as const;
 
@@ -42,7 +42,7 @@ export default function Index() {
       <Stack gap="lg">
         <Title order={2}>すいません</Title>
         <Box mx="auto">
-          <KitsuneSprite state="nod" size={160} />
+          <Kitsune state="default" size={160} />
         </Box>
         <Select
           placeholder={i18n._(msg`Select a script`)}

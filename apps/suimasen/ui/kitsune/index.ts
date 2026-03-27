@@ -1,2 +1,2 @@
-export { KitsuneSprite } from './KitsuneSprite';
-export type { KitsuneSpriteProps, SpriteState } from './KitsuneSprite';
+export { Kitsune } from './Kitsune';
+export type { KitsuneProps, SpriteState } from './Kitsune';

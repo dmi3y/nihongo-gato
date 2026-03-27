@@ -5,6 +5,20 @@
       "options": {
         "port": 4000
       }
+    },
+    "cosmos": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec cosmos --config cosmos.config.json --root-dir ."
+      }
+    },
+    "cosmos-build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/cosmos"],
+      "options": {
+        "command": "pnpm exec cosmos-export --config cosmos.config.json --root-dir ."
+      }
     }
   }
 }

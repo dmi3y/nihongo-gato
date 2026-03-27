@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/react-cosmos/config.schema.json",
+  "rootDir": ".",
+  "plugins": ["react-cosmos-plugin-webpack"],
+  "webpack": {
+    "overridePath": "cosmos.webpack.js"
+  },
+  "fixturesDir": "__fixtures__",
+  "fixtureFileSuffix": "fixture",
+  "watchDirs": ["apps", "libs"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/test-output/**"
+  ],
+  "exportPath": "dist/cosmos"
+}
